@@ -1,0 +1,4 @@
+// The root file of the toml package: the Arabic spellings of its modules.
+
+module parser { ar: محلل };
+module writer { ar: كاتب };

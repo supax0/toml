@@ -1,0 +1,22 @@
+// اختبار: تفاضلي
+// أهداف: arm64-darwin,x86_64-linux
+// خروج: 42
+// تفاضلي: نعم
+// نظير: tests/ar/toml_nesting_limit.sn
+// The TOML parser is recursive: nesting past its limit is an error, not a
+// stack overflow.
+import toml.parser;
+import std.text.from_bytes;
+
+def main(): int {
+    let toml_bytes: mutable vector u8 = [];
+    let prefix: string = "a = ";
+    append_text_bytes(&mutable toml_bytes, prefix);
+    let i: mutable uint = 0;
+    while (i < 600) { append(toml_bytes, 0x5B); i := i + 1; }
+    let deep_toml: string = from_bytes(&toml_bytes);
+    match parse_toml(&deep_toml) with
+    | result.ok(_) -> { return 1; }
+    | result.err(_) -> { };
+    return 42;
+}
