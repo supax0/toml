@@ -1,10 +1,9 @@
-// Validate TOML settings: config_parse.
+// Validate TOML settings: toml_nested.
 import std.io.println;
 import toml.parser;
 
-
 def main(): int {
-    let source: string = "title = \"SultanC\"\nnumber = 10\n";
+    let source: string = "title = \"SultanC\"\nnumber = 9\n";
     match parse_toml(&source) with
     | result.ok(_) -> { println("valid toml"); }
     | result.err(_) -> { return 1; };
