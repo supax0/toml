@@ -1,9 +1,9 @@
 // toml_to_text round trip: writing a parsed document and parsing the output
 // gives the same values, and writing that again gives the same text.
-import std.debug.assert;
+import std.panicking;
 import toml.parser;
 import toml.writer;
-import std.text.compare;
+import std.str.traits;
 
 @@test
 def a_written_document_reads_back(): unit {

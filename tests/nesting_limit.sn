@@ -1,8 +1,8 @@
 // The TOML parser is recursive: nesting past its limit is an error, not a
 // stack overflow.
-import std.debug.assert;
+import std.panicking;
 import toml.parser;
-import std.text.from_bytes;
+import std.string.from_bytes;
 
 @@test
 def deep_nesting_is_rejected(): unit {

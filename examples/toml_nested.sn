@@ -1,5 +1,5 @@
 // Validate TOML settings: toml_nested.
-import std.io.println;
+import std.io.stdio.println;
 import toml.parser;
 
 def main(): int {

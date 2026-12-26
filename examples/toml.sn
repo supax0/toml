@@ -1,5 +1,5 @@
 // Reading values from a TOML document, including a nested table.
-import std.io.println;
+import std.io.stdio.println;
 import toml.parser;
 
 def main(): int {

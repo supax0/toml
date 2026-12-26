@@ -1,5 +1,5 @@
 // Validate TOML settings: config_parse.
-import std.io.println;
+import std.io.stdio.println;
 import toml.parser;
 
 def main(): int {
